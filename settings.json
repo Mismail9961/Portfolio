@@ -378,6 +378,23 @@
   ],
   "experience": [
     {
+      "title": "Junior Network Engineer",
+      "company": "Technology World (TW)",
+      "location": "Karachi Division, Sindh, Pakistan",
+      "workType": "On-site",
+      "employmentType": "Full-time",
+      "startDate": "2026-10",
+      "endDate": null,
+      "current": true,
+      "description": "Contributing to network infrastructure operations, configuration, and troubleshooting to ensure reliable connectivity and performance. Working with LAN/WAN technologies, routing, switching, and network security while supporting the implementation and maintenance of enterprise network solutions. Collaborating with senior engineers to maintain and optimize IT infrastructure.",
+      "technologies": [
+        "LAN/WAN",
+        "Routing",
+        "Switching",
+        "Network Security"
+      ]
+    },
+    {
       "title": "Co-Founder",
       "company": "OpsCalify",
       "link": "https://www.opscalify.com/",

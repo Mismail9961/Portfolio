@@ -75,6 +75,61 @@
   ],
   "projects": [
     {
+      "title": "OpsCalify",
+      "category": "SaaS / Business Management Platform",
+      "tagline": "Your whole back office, one module at a time.",
+      "description": "A SaaS business management platform that unifies workforce, clients, projects, sales, finance, and payroll into one place, built as a flagship product initiative.",
+      "longDescription": "OpsCalify is a comprehensive SaaS business management platform designed to centralize and simplify everyday business operations. It brings workforce management, employee administration, departments, teams, clients, projects, sales, finance, payroll, attendance, documents, quotations, and expense management into one unified platform. Built on a modern SaaS architecture with Next.js, TypeScript, Prisma ORM, and PostgreSQL on Neon, it is designed so businesses can adopt the modules they need and grow into the rest.",
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Neon"
+      ],
+      "link": "https://www.opscalify.com/",
+      "github": null,
+      "featured": true,
+      "features": [
+        "Workforce and employee administration with departments and teams",
+        "Client and project management in a single workspace",
+        "Sales, quotations, and finance tracking",
+        "Payroll, attendance, and expense management",
+        "Centralized business document management",
+        "Modular SaaS architecture so businesses adopt only what they need"
+      ]
+    },
+    {
+      "title": "Technology World Support Management System",
+      "category": "Enterprise Support Management System",
+      "description": "A custom support management system for Technology World, a networking and IT infrastructure company, covering ticketing, employee assignment, support chat, and email workflows.",
+      "longDescription": "A custom-built support management system developed for Technology World, a networking and IT infrastructure solutions company. The platform streamlines customer support operations through ticket management, employee assignment, customer communication, and support workflows. It is a real-world enterprise application used to improve how the support team receives, routes, and resolves customer issues, built with Next.js, TypeScript, and PostgreSQL on Neon with a modern API architecture.",
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Neon",
+        "REST APIs"
+      ],
+      "link": "https://twsms.vercel.app/",
+      "links": [
+        {
+          "label": "Company Website",
+          "url": "https://technology-world.net.pk/"
+        }
+      ],
+      "github": null,
+      "featured": true,
+      "features": [
+        "Customer support ticket creation and management",
+        "Employee assignment and ticket tracking",
+        "Customer and support team communication",
+        "Integrated support chat functionality",
+        "Email notifications and communication workflows",
+        "Centralized support management dashboard"
+      ]
+    },
+    {
       "title": "Quality Paint Palace E-commerce Website",
       "description": "A full-stack e-commerce website built with React.js and Node.js/Express, featuring product browsing, cart, order placement, user authentication, and an admin panel to manage orders, users, and products.",
       "longDescription": "This is a full-stack e-commerce website built with React.js on the frontend and Node.js with Express on the backend. Users can browse products, add items to a cart, and place orders through a smooth and responsive interface. Axios handles all frontend-to-backend API communication. The platform includes user authentication with login and sign-up functionality to ensure secure access.The backend manages product data, order processing, and user accounts through a structured REST API. An admin panel allows administrators to log in, view customer orders, update order statuses, and manage users and products — giving full control over the platform's operations.",
@@ -323,145 +378,95 @@
   ],
   "experience": [
     {
-      "title": "Full-Stack Developer",
-      "company": "Nexagen Agency",
-      "location": "UK",
-      "workType": "Remote",
-      "startDate": "2026-01",
+      "title": "Co-Founder",
+      "company": "OpsCalify",
+      "link": "https://www.opscalify.com/",
+      "location": "Asia",
+      "workType": "Hybrid",
+      "employmentType": "Full-time",
+      "startDate": "2026-08",
       "endDate": null,
       "current": true,
-      "description": "Building production-focused AI solutions, automation systems, and full-stack products for practical business use cases.",
-      "achievements": [
-        "Built AI-powered applications and internal tools for real-world workflows",
-        "Delivered solutions with a focus on reliability, usability, and measurable value"
-      ],
+      "description": "Co-Founder of OpsCalify, a SaaS platform designed to help businesses streamline their operations, workforce management, sales, finance, and everyday business processes. Contributing to product development, technical architecture, platform engineering, and building scalable business management solutions.",
       "technologies": [
-        "JavaScript",
-        "OpenAI",
-        "React",
-        "FastAPI",
-        "Node.js",
-        "Express"
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Neon"
       ]
     },
     {
-      "title": "Full-Stack Developer",
+      "title": "Junior DevOps Engineer Intern",
+      "company": "Infra8",
+      "location": "Karachi Division, Sindh, Pakistan",
+      "workType": "Remote",
+      "employmentType": "Internship",
+      "startDate": "2026-07",
+      "endDate": "2026-10",
+      "current": false,
+      "description": "Gained hands-on experience with AWS cloud services, infrastructure management, and deployment automation. Assisted in managing cloud environments, configuring CI/CD pipelines, and deploying applications. Worked with Linux, Docker, and Git while developing practical skills in cloud infrastructure, monitoring, and DevOps best practices.",
+      "technologies": [
+        "AWS",
+        "CI/CD",
+        "Linux",
+        "Docker",
+        "Git"
+      ]
+    },
+    {
+      "title": "Full Stack Developer",
       "company": "Core4Technologies Pty LTD",
       "location": "Pakistan",
-      "workType": "IN-PERSON",
-      "startDate": "2024-04",
-      "endDate": "2026-01",
+      "workType": "On-site",
+      "employmentType": "Full-time",
+      "startDate": "2025-01",
+      "endDate": "2026-06",
       "current": false,
-      "description": "Worked as a Full-Stack and React Native Developer, building scalable web and mobile applications using modern technologies, with a focus on performance, usability, and clean architecture across platforms.",
-      "achievements": [
-        "Developed full-stack web applications using React, Node.js, Express, and MongoDB with secure RESTful APIs and optimized backend logic",
-        "Built cross-platform mobile applications using React Native with reusable components and consistent UI/UX across Android and iOS",
-        "Integrated backend services and third-party APIs to enable real-time data flow and seamless user experiences across web and mobile platforms"
-      ],
+      "description": "Worked as a Full Stack and Native Developer, building responsive web interfaces, backend functionality, database architectures, and native application features. Contributed throughout the software development lifecycle, including development, debugging, performance optimization, and cross-platform compatibility.",
       "technologies": [
-        "JavaScript",
-        "OpenAI",
         "React",
-        "FastAPI",
+        "React Native",
         "Node.js",
         "Express",
-        "React Native",
         "MongoDB",
-        "Git",
-        "Docker",
-        "Kubernetes"
+        "Git"
       ]
     },
     {
-      "title": "Intern Frontend Developer",
-      "company": "GFXMansion",
+      "title": "Junior Full Stack Developer",
+      "company": "Codex",
+      "location": "UK",
+      "workType": "Remote",
+      "employmentType": "Internship",
+      "startDate": "2024-11",
+      "endDate": "2025-02",
+      "current": false,
+      "description": "Completed a remote internship focused on strengthening full stack development fundamentals. Worked across frontend and backend development on live projects under senior developer guidance, developing practical experience in clean coding practices, debugging, and application development.",
+      "technologies": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Git"
+      ]
+    },
+    {
+      "title": "Frontend Developer",
+      "company": "GFX Mansion",
       "location": "Pakistan",
-      "workType": "IN-PERSON",
+      "workType": "On-site",
+      "employmentType": "Full-time",
       "startDate": "2023-09",
       "endDate": "2024-11",
       "current": false,
-      "description": "Worked as a Frontend Developer focused on building modern, responsive, and high-performance web interfaces using React and UI-focused technologies, ensuring clean design systems and optimal user experience.",
-      "achievements": [
-        "Developed responsive and reusable UI components using React, improving consistency across web applications",
-        "Translated UI/UX designs into pixel-perfect, mobile-first interfaces with strong attention to detail",
-        "Optimized frontend performance by improving load times, reducing re-renders, and implementing best practices"
-      ],
+      "description": "Started my professional career as a Frontend Developer, creating responsive and pixel-accurate user interfaces from design mockups using HTML, CSS, and JavaScript. Built a strong foundation in frontend engineering that later expanded into full stack and application development.",
       "technologies": [
-        "JavaScript",
-        "React",
         "HTML",
         "CSS",
-        "Tailwind CSS",
-        "Git",
-        "Figma",
-        "REST APIs"
+        "JavaScript"
       ]
-    },
-    {
-      "title": "Junior MERN-Stack Developer",
-      "company": "Codex",
-      "location": "UK",
-      "workType": "Internship",
-      "startDate": "2024-11",
-      "endDate": "2025-04",
-      "current": false,
-      "description": "Developed and maintained full-stack web applications using the MERN stack (MongoDB, Express.js, React, Node.js), focusing on performance, scalability, and clean architecture.",
-      "achievements": [
-        "Built and deployed responsive full-stack applications with RESTful APIs and dynamic React frontends",
-        "Designed and implemented secure backend services using Node.js and Express.js with MongoDB integration",
-        "Improved application performance and code quality through optimization, refactoring, and best development practices"
-      ],
-      "technologies": [
-        "JavaScript",
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Cloud Computing",
-        "Git",
-        "Docker",
-        "Kubernetes"
-      ]
-    },
-    {
-      "title": "Freelance Full-Stack Developer",
-      "company": "Upwork (Referral-Based Projects)",
-      "location": "Pakistan",
-      "workType": "Remote",
-      "startDate": "2022-06",
-      "endDate": null,
-      "current": true,
-      "description": "Worked as a Freelance Full-Stack Developer delivering client projects through referrals, focusing on building scalable web applications, custom solutions, and AI-integrated features tailored to business needs.",
-      "achievements": [
-        "Delivered multiple client projects through referrals with strong focus on quality and requirement-driven development",
-        "Built custom web applications and automation systems based on real business needs and workflows",
-        "Implemented AI-powered features and integrations to enhance product functionality and user experience"
-      ],
-      "technologies": [
-        "JavaScript",
-        "TypeScript",
-        "Python",
-        "React",
-        "Node.js",
-        "AI Integration",
-        "MongoDB",
-        "REST APIs"
-      ]
-    },
-    {
-      "title": "Volunteer Web Developer",
-      "company": "Non-Profit Organization",
-      "location": "Hong Kong",
-      "workType": "Remote",
-      "startDate": "2022-01",
-      "endDate": "2022-09",
-      "current": false,
-      "description": "Developed and maintained websites for a non-profit organization.",
-      "achievements": [
-        "Improved website performance by 30%",
-        "Enhanced user experience with responsive design"
-      ],
-      "technologies": ["React", "Node.js", "Python", "Django", "Git"]
     }
   ],
   "education": [

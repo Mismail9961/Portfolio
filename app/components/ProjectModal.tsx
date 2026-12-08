@@ -1,15 +1,23 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Github } from 'lucide-react';
+import { X, ExternalLink, Github, Globe } from 'lucide-react';
 import { useEffect } from 'react';
 
-interface Project {
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+export interface Project {
   title: string;
+  category?: string;
+  tagline?: string;
   description: string;
   longDescription?: string;
   tech: string[];
   link?: string | null;
+  links?: ProjectLink[];
   github: string | null;
   featured?: boolean;
   features?: string[];
@@ -62,12 +70,13 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ duration: 0.3 }}
-                className="relative w-full max-w-4xl bg-background border border-muted p-8 md:p-12"
+                className="relative w-full max-w-4xl bg-background border border-muted p-5 pt-14 sm:p-8 md:p-12"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Close Button */}
                 <button
                   onClick={onClose}
+                  aria-label="Close project details"
                   className="absolute top-4 right-4 p-2 hover:bg-accent hover:text-background transition-colors duration-300 z-10"
                 >
                   <X className="w-6 h-6" />
@@ -78,11 +87,19 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
 
                   {/* Title */}
                   <div>
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                    {project.category && (
+                      <p className="text-xs uppercase tracking-widest text-muted mb-3">
+                        {project.category}
+                      </p>
+                    )}
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold break-words">
                       {project.title}
                     </h2>
+                    {project.tagline && (
+                      <p className="text-muted italic mt-2">{project.tagline}</p>
+                    )}
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 mt-4">
                       {project.tech.map((tech: string) => (
                         <span
                           key={tech}
@@ -137,7 +154,7 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
                   )}
 
                   {/* Links */}
-                  <div className="flex gap-4 pt-4">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-4">
 
                     {project.link && (
                       <a
@@ -147,11 +164,23 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
                         className="flex items-center justify-center gap-2 px-6 py-3 bg-accent text-background hover:scale-105 transition-transform duration-300"
                       >
                         <ExternalLink className="w-5 h-5" />
-                        <span>View Live</span>
+                        <span>Live Demo</span>
                       </a>
                     )}
 
-                    {/* FIXED: only render if github exists */}
+                    {project.links?.map((extra) => (
+                      <a
+                        key={extra.url}
+                        href={extra.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 px-6 py-3 border border-accent text-accent hover:bg-accent hover:text-background transition-all duration-300"
+                      >
+                        <Globe className="w-5 h-5" />
+                        <span>{extra.label}</span>
+                      </a>
+                    ))}
+
                     {project.github && (
                       <a
                         href={project.github}

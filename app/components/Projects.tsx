@@ -2,21 +2,9 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
-import ProjectModal from './ProjectModal';
+import { ArrowRight, ExternalLink, Github, Globe } from 'lucide-react';
+import ProjectModal, { type Project } from './ProjectModal';
 import settings from '@/settings.json';
-
-interface Project {
-  title: string;
-  description: string;
-  longDescription?: string;
-  tech: string[];
-  link?: string | null;
-  github: string | null;
-  featured?: boolean;
-  features?: string[];
-  metrics?: Record<string, string | number>;
-}
 
 export default function Projects() {
   const ref = useRef(null);
@@ -25,6 +13,14 @@ export default function Projects() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const projects: Project[] = settings.projects.filter((p) => p.featured !== false);
+
+  const openProject = (project: Project) => {
+    setSelectedProject(project);
+    setIsModalOpen(true);
+  };
+
+  const linkClass =
+    'inline-flex items-center gap-2 text-accent hover:underline underline-offset-4';
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -49,7 +45,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 px-6 md:px-12">
+    <section id="projects" className="py-24 px-4 sm:px-6 md:px-12">
       <div className="max-w-7xl mx-auto" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -57,7 +53,7 @@ export default function Projects() {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <h2 className="text-5xl md:text-7xl font-bold mb-6">Selected Work</h2>
+          <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6">Selected Work</h2>
           <div className="w-24 h-1 bg-accent"></div>
         </motion.div>
 
@@ -73,52 +69,66 @@ export default function Projects() {
               variants={itemVariants}
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
-              className="group relative border border-muted p-6 md:p-8 hover:border-accent transition-colors duration-300"
+              role="button"
+              tabIndex={0}
+              aria-label={`View details for ${project.title}`}
+              onClick={() => openProject(project)}
+              onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openProject(project);
+                }
+              }}
+              className="group relative flex flex-col cursor-pointer border border-muted p-5 sm:p-6 md:p-8 hover:border-accent focus-visible:border-accent focus-visible:outline-none transition-colors duration-300"
             >
               <div className="mb-6">
-                <h3 className="text-2xl font-bold mb-3 group-hover:text-accent transition-colors duration-300">
+                {project.category && (
+                  <p className="text-xs uppercase tracking-widest text-muted mb-3">
+                    {project.category}
+                  </p>
+                )}
+                <h3 className="text-xl sm:text-2xl font-bold mb-3 break-words group-hover:text-accent transition-colors duration-300">
                   {project.title}
                 </h3>
+                {project.tagline && (
+                  <p className="text-foreground italic mb-3">{project.tagline}</p>
+                )}
                 <p className="text-muted leading-relaxed">{project.description}</p>
               </div>
 
               <div className="flex flex-wrap gap-2 mb-6">
                 {project.tech.map((tech: string) => (
-                  <span key={tech} className="px-3 py-1 text-sm border border-muted text-muted">
+                  <span key={tech} className="px-3 py-1 text-xs sm:text-sm border border-muted text-muted">
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="flex gap-4">
-                <button
-                  onClick={() => {
-                    setSelectedProject(project);
-                    setIsModalOpen(true);
-                  }}
-                  className="flex items-center gap-2 text-accent hover:underline"
-                >
-                  <span>View Details -&gt;</span>
+              <div
+                className="mt-auto flex flex-wrap gap-x-5 gap-y-3"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button onClick={() => openProject(project)} className={linkClass}>
+                  <span>View Details</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
                 {project.link && (
-                  <a
-                    href={project.link}
-                    className="flex items-center gap-2 text-accent hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={project.link} className={linkClass} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="w-4 h-4" />
-                    <span>Live</span>
+                    <span>Live Demo</span>
                   </a>
                 )}
+                {project.links?.map((extra) => (
+                  <a key={extra.url} href={extra.url} className={linkClass} target="_blank" rel="noopener noreferrer">
+                    <Globe className="w-4 h-4" />
+                    <span>{extra.label}</span>
+                  </a>
+                ))}
                 {project.github && (
-                  <a
-                    href={project.github}
-                    className="flex items-center gap-2 text-accent hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
+                  <a href={project.github} className={linkClass} target="_blank" rel="noopener noreferrer">
+                    <Github className="w-4 h-4" />
+                    <span>GitHub</span>
                   </a>
                 )}
               </div>
